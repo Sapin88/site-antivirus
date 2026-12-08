@@ -32,6 +32,8 @@ img,svg{max-width:100%;display:block}
 section{padding:90px 0}
 .alt{background:var(--bg2)}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:#04101f;padding:8px 16px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
 
 /* 3. Typographie ------------------------------------------ */
 h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.12;font-weight:800;margin-bottom:20px}
@@ -39,11 +41,13 @@ h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:12px}
 h3{font-size:1.2rem;margin-bottom:10px}
 p{color:var(--muted)}
 .text-grad,h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
 .title{text-align:center;margin-bottom:56px}
 .title p{max-width:620px;margin:auto}
 
 /* 4. Boutons ---------------------------------------------- */
-.btn{display:inline-block;padding:12px 26px;border-radius:var(--radius-sm);font-weight:700;border:none;cursor:pointer;font-size:1rem;transition:.25s}
+.btn{display:inline-block;padding:12px 26px;border-radius:var(--radius-sm);font-weight:700;border:none;cursor:pointer;font-size:1rem;transition:.25s;font-family:inherit}
 .btn-primary{background:var(--grad);color:#04101f;box-shadow:0 8px 30px rgba(25,230,140,.25)}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(45,140,255,.35)}
 .btn-ghost{border:1px solid var(--line);color:var(--txt);background:transparent}
@@ -59,7 +63,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 .menu{display:flex;gap:28px;align-items:center}
 .menu a{color:var(--muted);font-size:.95rem;transition:.2s}
 .menu a:hover{color:var(--green)}
-.menu a.btn{color:#04101f}
+.menu a.btn{color:#04101f;padding:10px 22px}
 
 /* 6. Hero -------------------------------------------------- */
 .hero{padding:90px 0 70px;background:
@@ -69,14 +73,18 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 .hero p{font-size:1.12rem;max-width:520px;margin-bottom:32px}
 .badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--green);font-size:.85rem;margin-bottom:20px;background:rgba(25,230,140,.07)}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:42px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.8rem;color:var(--green)}
+.stats small{color:var(--muted)}
 
 /* 7. Cartes et grilles ------------------------------------ */
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.3s}
 .card:hover{transform:translateY(-8px);border-color:var(--green);box-shadow:0 20px 50px rgba(25,230,140,.1)}
 .icon{width:56px;height:56px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:1.6rem;margin-bottom:20px}
+.card p{font-size:.96rem}
 
-/* 8. Étiquettes d'état (nouveau) -------------------------- */
+/* 8. Étiquettes d'état ------------------------------------ */
 .tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
 .tag-ok{background:rgba(25,230,140,.12);color:var(--green)}
 .tag-warn{background:rgba(255,176,32,.12);color:var(--orange)}
@@ -85,6 +93,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 /* 9. Tarifs ------------------------------------------------ */
 .price{text-align:center;position:relative}
 .price.pop{border-color:var(--green);transform:scale(1.04)}
+.price.pop:hover{transform:scale(1.04) translateY(-8px)}
 .price.pop::before{content:"Le plus choisi";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#04101f;font-size:.8rem;font-weight:800;padding:4px 16px;border-radius:20px}
 .amount{font-size:2.8rem;font-weight:800;margin:14px 0}
 .amount small{font-size:1rem;color:var(--muted);font-weight:400}
@@ -95,6 +104,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 /* 10. FAQ -------------------------------------------------- */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:0 auto 14px;max-width:800px}
 summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--green);font-size:1.4rem;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin-top:12px}
@@ -102,15 +112,44 @@ details p{margin-top:12px}
 /* 11. Pied de page ---------------------------------------- */
 footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
-/* 12. Responsive ------------------------------------------ */
+/* 12. Scanner de démonstration ---------------------------- */
+.scanner{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;text-align:center;box-shadow:var(--shadow)}
+.scanner:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
+.shield-wrap{position:relative;width:190px;height:190px;margin:0 auto 20px}
+.shield-wrap::before,.shield-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);opacity:.5;animation:pulse 2.6s infinite}
+.shield-wrap::after{animation-delay:1.3s}
+@keyframes pulse{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.shield-wrap svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 25px rgba(25,230,140,.5))}
+.status{font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:6px}
+.scanner p{font-size:.92rem;margin:0 auto 20px}
+.bar{height:10px;background:#0a1224;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:10px;transition:width .15s}
+.scan-info{font-size:.85rem;color:var(--muted);min-height:22px;margin-bottom:18px;font-family:Consolas,monospace}
+
+/* 13. Menaces --------------------------------------------- */
+.threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.threat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;transition:.3s}
+.threat:hover{transform:translateY(-5px);border-color:var(--green)}
+.threat span{font-size:2.2rem;display:block;margin-bottom:8px}
+.threat b{display:block;margin-bottom:4px}
+.threat small{color:var(--green);font-weight:700}
+
+/* 14. Appel à l'action final ------------------------------ */
+.final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(25,230,140,.15),transparent 60%)}
+.final h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:16px}
+.final p{margin:0 auto 30px;max-width:560px}
+
+/* 15. Responsive ------------------------------------------ */
 @media(max-width:860px){
   section{padding:64px 0}
+  .hero{padding:60px 0 50px}
   .hero .container{grid-template-columns:1fr}
   .menu a:not(.btn){display:none}
-  .price.pop{transform:none}
+  .price.pop,.price.pop:hover{transform:none}
+  .stats{gap:24px}
 }
 
-/* 13. Accessibilité : réduire les animations -------------- */
+/* 16. Accessibilité : réduire les animations -------------- */
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
