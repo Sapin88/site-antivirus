@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zehouani Antivirus – Protection intelligente pour votre PC</title>
+<meta name="description" content="Zehouani Antivirus : protection en temps réel contre virus, ransomwares et menaces web. Simple, rapide, léger.">
+<style>
+:root{
+  --bg:#060b17;
+  --bg2:#0b1426;
+  --card:#101b33;
+  --line:#1d2d52;
+  --txt:#e8f0ff;
+  --muted:#8fa3c7;
+  --green:#19e68c;
+  --blue:#2d8cff;
+  --red:#ff4d6a;
+  --grad:linear-gradient(135deg,#19e68c,#2d8cff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{width:min(1140px,92%);margin:auto}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(6,11,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.logo svg{width:34px;height:34px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:var(--muted);font-size:.95rem;transition:.2s}
+.menu a:hover{color:var(--green)}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;font-weight:700;border:none;cursor:pointer;transition:.25s;font-size:1rem}
+.btn-primary{background:var(--grad);color:#04101f;box-shadow:0 8px 30px rgba(25,230,140,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(45,140,255,.35)}
+.btn-ghost{border:1px solid var(--line);color:var(--txt);background:transparent}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+
+/* HERO */
+.hero{position:relative;padding:90px 0 70px;background:radial-gradient(circle at 75% 20%,rgba(45,140,255,.18),transparent 45%),radial-gradient(circle at 15% 80%,rgba(25,230,140,.12),transparent 40%)}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--green);font-size:.85rem;margin-bottom:20px;background:rgba(25,230,140,.07)}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.12;margin-bottom:20px;font-weight:800}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:520px;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:42px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.8rem;color:var(--green)}
+.stats small{color:var(--muted)}
+
+/* SHIELD / SCANNER */
+.scanner{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.shield-wrap{position:relative;width:190px;height:190px;margin:0 auto 20px}
+.shield-wrap::before,.shield-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);opacity:.5;animation:pulse 2.6s infinite}
+.shield-wrap::after{animation-delay:1.3s}
+@keyframes pulse{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.shield-wrap svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 25px rgba(25,230,140,.5))}
+.status{font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:6px}
+.scanner p{font-size:.92rem;margin:0 auto 20px;color:var(--muted)}
+.bar{height:10px;background:#0a1224;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:10px;transition:width .15s}
+.scan-info{font-size:.85rem;color:var(--muted);min-height:22px;margin-bottom:18px;font-family:Consolas,monospace}
+
+/* SECTIONS */
+section{padding:90px 0}
+.title{text-align:center;margin-bottom:56px}
+.title h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:12px}
+.title p{color:var(--muted);max-width:620px;margin:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--green);box-shadow:0 20px 50px rgba(25,230,140,.1)}
+.icon{width:56px;height:56px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:1.6rem;margin-bottom:20px}
+.card h3{margin-bottom:10px;font-size:1.2rem}
+.card p{color:var(--muted);font-size:.96rem}
+
+/* THREATS */
+.alt{background:var(--bg2)}
+.threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.threat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.threat span{font-size:2.2rem;display:block;margin-bottom:8px}
+.threat b{display:block;margin-bottom:4px}
+.threat small{color:var(--red)}
+
+/* PRICING */
+.price{position:relative;text-align:center}
+.price.pop{border-color:var(--green);transform:scale(1.04)}
+.price.pop::before{content:"Le plus choisi";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#04101f;font-size:.8rem;font-weight:800;padding:4px 16px;border-radius:20px}
+.price h3{font-size:1.3rem}
+.amount{font-size:2.8rem;font-weight:800;margin:14px 0}
+.amount small{font-size:1rem;color:var(--muted);font-weight:400}
+.price ul{list-style:none;margin:20px 0 28px;text-align:left}
+.price li{padding:8px 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:.94rem}
+.price li::before{content:"✔ ";color:var(--green)}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:14px;max-width:800px;margin-inline:auto}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::after{content:"+";float:right;color:var(--green);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px}
+
+/* CTA FINAL */
+.final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(25,230,140,.15),transparent 60%)}
+.final h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:16px}
+.final p{color:var(--muted);margin-bottom:30px}
+
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:860px){
+  .hero .container{grid-template-columns:1fr}
+  .menu a:not(.btn){display:none}
+  .price.pop{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14L32 4Z" fill="url(#g1)"/><path d="m22 32 7 7 14-15" stroke="#04101f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="8" y1="4" x2="56" y2="60"><stop stop-color="#19e68c"/><stop offset="1" stop-color="#2d8cff"/></linearGradient></defs></svg>
+        <span>Zehouani Antivirus</span>
+      </a>
+      <div class="menu">
+        <a href="#fonctions">Fonctions</a>
+        <a href="#menaces">Menaces</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
+        <a href="#tarifs" class="btn btn-primary">Télécharger</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div>
+      <span class="badge">🛡️ Protection en temps réel 24h/24</span>
+      <h1>Votre PC mérite un <em>bouclier</em> qui ne dort jamais.</h1>
+      <p>Zehouani Antivirus détecte et bloque virus, ransomwares, espions et sites piégés avant qu'ils ne vous atteignent. Léger, rapide et facile à utiliser.</p>
+      <div class="cta">
+        <a href="#tarifs" class="btn btn-primary">Protéger mon PC</a>
+        <a href="#fonctions" class="btn btn-ghost">Découvrir les fonctions</a>
+      </div>
+      <div class="stats">
+        <div><b>99,9%</b><small>de menaces détectées</small></div>
+        <div><b>&lt; 2%</b><small>d'impact sur le CPU</small></div>
+        <div><b>+500 000</b><small>PC protégés</small></div>
+      </div>
+    </div>
+
+    <div class="scanner" id="scanner">
+      <div class="shield-wrap">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14L32 4Z" fill="url(#g2)"/><path d="m22 32 7 7 14-15" stroke="#04101f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g2" x1="8" y1="4" x2="56" y2="60"><stop stop-color="#19e68c"/><stop offset="1" stop-color="#2d8cff"/></linearGradient></defs></svg>
+      </div>
+      <div class="status" id="status">Votre PC est protégé</div>
+      <p>Lancez une analyse rapide pour voir Zehouani Antivirus en action.</p>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="scan-info" id="scanInfo">Prêt à analyser</div>
+      <button class="btn btn-primary" id="scanBtn" onclick="lancerScan()">Lancer l'analyse (démo)</button>
+    </div>
+  </div>
+</div>
+
+<!-- FONCTIONS -->
+<section id="fonctions">
+  <div class="container">
+    <div class="title">
+      <h2>Une protection complète, <em style="font-style:normal;color:var(--green)">sans complication</em></h2>
+      <p>Tout ce qu'il faut pour naviguer, travailler et jouer en toute sérénité.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="icon">⚡</div><h3>Protection en temps réel</h3><p>Chaque fichier ouvert ou téléchargé est analysé instantanément. Les menaces sont bloquées avant d'agir.</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>Anti-ransomware</h3><p>Vos documents, photos et dossiers importants sont verrouillés contre le chiffrement malveillant.</p></div>
+      <div class="card"><div class="icon">🌐</div><h3>Navigation sécurisée</h3><p>Les sites de phishing, d'arnaque et de faux paiement sont bloqués automatiquement dans votre navigateur.</p></div>
+      <div class="card"><div class="icon">🧠</div><h3>Détection par IA</h3><p>Notre moteur comportemental repère les menaces inconnues, même celles apparues il y a quelques minutes.</p></div>
+      <div class="card"><div class="icon">🚀</div><h3>Ultra léger</h3><p>Aucun ralentissement : vos jeux, vos vidéos et vos logiciels restent aussi rapides qu'avant.</p></div>
+      <div class="card"><div class="icon">🔥</div><h3>Pare-feu intelligent</h3><p>Surveille les connexions entrantes et sortantes pour empêcher les intrusions et le vol de données.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENACES -->
+<section id="menaces" class="alt">
+  <div class="container">
+    <div class="title">
+      <h2>Les menaces que nous <em style="font-style:normal;color:var(--red)">neutralisons</em></h2>
+      <p>Les cybercriminels innovent chaque jour. Nous aussi.</p>
+    </div>
+    <div class="threats">
+      <div class="threat"><span>🦠</span><b>Virus</b><small>Bloqué</small></div>
+      <div class="threat"><span>🔐</span><b>Ransomwares</b><small>Bloqué</small></div>
+      <div class="threat"><span>🕵️</span><b>Spywares</b><small>Bloqué</small></div>
+      <div class="threat"><span>🎣</span><b>Phishing</b><small>Bloqué</small></div>
+      <div class="threat"><span>🐴</span><b>Chevaux de Troie</b><small>Bloqué</small></div>
+      <div class="threat"><span>⛏️</span><b>Cryptomineurs</b><small>Bloqué</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs">
+  <div class="container">
+    <div class="title">
+      <h2>Choisissez votre protection</h2>
+      <p>Sans engagement. Satisfait ou remboursé pendant 30 jours.</p>
+    </div>
+    <div class="grid3">
+      <div class="card price">
+        <h3>Gratuit</h3>
+        <div class="amount">0 €<small> /mois</small></div>
+        <ul><li>Analyse manuelle</li><li>Protection de base</li><li>1 appareil</li></ul>
+        <a href="#" class="btn btn-ghost">Télécharger</a>
+      </div>
+      <div class="card price pop">
+        <h3>Premium</h3>
+        <div class="amount">3,99 €<small> /mois</small></div>
+        <ul><li>Protection en temps réel</li><li>Anti-ransomware</li><li>Navigation sécurisée</li><li>3 appareils</li></ul>
+        <a href="#" class="btn btn-primary">Choisir Premium</a>
+      </div>
+      <div class="card price">
+        <h3>Famille</h3>
+        <div class="amount">6,99 €<small> /mois</small></div>
+        <ul><li>Toutes les fonctions Premium</li><li>Pare-feu intelligent</li><li>Contrôle parental</li><li>10 appareils</li></ul>
+        <a href="#" class="btn btn-ghost">Choisir Famille</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="container">
+    <div class="title"><h2>Questions fréquentes</h2></div>
+    <details><summary>Est-ce que l'antivirus ralentit mon ordinateur ?</summary><p>Non. Zehouani Antivirus est conçu pour être très léger et utilise moins de 2 % du processeur en fonctionnement normal.</p></details>
+    <details><summary>Est-il compatible avec Windows 10 et 11 ?</summary><p>Oui, il fonctionne sur Windows 10 et Windows 11, en 32 et 64 bits.</p></details>
+    <details><summary>Puis-je l'utiliser avec un autre antivirus ?</summary><p>Il est conseillé de n'avoir qu'un seul antivirus actif pour éviter les conflits. L'installation désactive proprement l'ancien.</p></details>
+    <details><summary>Mes données personnelles sont-elles respectées ?</summary><p>Oui. Aucun de vos fichiers personnels n'est envoyé ou revendu. Seules des empreintes anonymes de menaces sont analysées.</p></details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="container">
+    <h2>Ne laissez pas une menace décider à votre place.</h2>
+    <p>Rejoignez des centaines de milliers d'utilisateurs protégés par Zehouani Antivirus.</p>
+    <a href="#tarifs" class="btn btn-primary">Télécharger maintenant</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2025 Zehouani Antivirus – Créé par l'ingénieur Amine Zehouani. Tous droits réservés.
+  </div>
+</footer>
+
+<script>
+let enCours = false;
+function lancerScan(){
+  if(enCours) return;
+  enCours = true;
+  const btn = document.getElementById('scanBtn');
+  const bar = document.getElementById('progress');
+  const info = document.getElementById('scanInfo');
+  const status = document.getElementById('status');
+  const zones = ["C:\\Windows\\System32","C:\\Program Files","Documents","Téléchargements","Navigateur & extensions","Mémoire vive","Démarrage du système"];
+  btn.textContent = "Analyse en cours…";
+  status.textContent = "Analyse en cours";
+  status.style.color = "#2d8cff";
+  let p = 0;
+  const t = setInterval(()=>{
+    p += 1.5;
+    bar.style.width = Math.min(p,100) + "%";
+    info.textContent = "Analyse : " + zones[Math.min(Math.floor(p/100*zones.length),zones.length-1)];
+    if(p >= 100){
+      clearInterval(t);
+      status.textContent = "Aucune menace détectée ✔";
+      status.style.color = "#19e68c";
+      info.textContent = "0 menace – 48 213 fichiers analysés";
+      btn.textContent = "Relancer l'analyse";
+      enCours = false;
+    }
+  },60);
+}
+</script>
+</body>
+</html>
